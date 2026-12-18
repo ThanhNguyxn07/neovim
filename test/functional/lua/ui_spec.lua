@@ -202,6 +202,16 @@ describe('vim.ui', function()
       )
     end)
 
+    it('passes an AT URI to the opener unchanged', function()
+      local uri = 'at://did:plc:635xovhsdw27inbgxukm3qtp/app.bsky.feed.post/3n4ayt567fk2o'
+      eq(
+        ('arg1=%s;'):format(uri),
+        exec_lua(function(path, opener)
+          return vim.ui.open(path, { cmd = { opener } }):wait().stdout
+        end, uri, n.testprg('printargs-test'))
+      )
+    end)
+
     it('gx on a help tag opens URL', function()
       n.command('helptags $VIMRUNTIME/doc')
       n.command('help nvim.txt')
